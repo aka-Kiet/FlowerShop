@@ -1,0 +1,89 @@
+﻿@model EF_Project03.Models.Product
+
+@section Title {
+    Quản Lý Sản Phẩm
+}
+
+<div class="container mt-4">
+    <h3>Thêm Sản Phẩm</h3>
+    @if (TempData["Success"] != null)
+    {
+            <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TenSP"></label>
+                <input asp-for="TenSP" class="form-control" />
+                <span asp-validation-for="TenSP" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="SoLuong"></label>
+                <input asp-for="SoLuong" class="form-control" type="number" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Gia"></label>
+                <input asp-for="Gia" class="form-control" step="0.01" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="GiaKM"></label>
+                <input asp-for="GiaKM" class="form-control" step="0.01" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MoTa"></label>
+                <textarea asp-for="MoTa" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="MaDanhMuc"></label>
+                <input asp-for="MaDanhMuc" class="form-control" />
+            </div>
+        </div>
+
+        <hr />
+
+        <h5>Hình ảnh</h5>
+        <div id="fileInputs" class="mb-3">
+            <div class="file-group mb-2">
+                <div class="input-group">
+                    <input type="file" name="files" accept="image/*" class="form-control" onchange="preview(this)">
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('.file-group').remove()">Xóa</button>
+                </div>
+                <img class="preview mt-1" style="max-width:150px; display:none;">
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addInput()">+ Thêm ảnh</button>
+        <br><br>
+        <button type="submit" class="btn btn-success">Lưu Sản Phẩm</button>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
+
+<script>
+    function addInput() {
+        const div = document.createElement('div');
+        div.className = 'file-group mb-2';
+        div.innerHTML = `
+            <div class="input-group">
+                <input type="file" name="files" accept="image/*" class="form-control" onchange="preview(this)">
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('.file-group').remove()">Xóa</button>
+            </div>
+            <img class="preview mt-1" style="max-width:150px; display:none;">
+        `;
+        document.getElementById('fileInputs').appendChild(div);
+    }
+
+    function preview(input) {
+        const img = input.closest('.file-group').querySelector('.preview');
+        const file = input.files[0];
+        if (file) {
+            img.src = URL.createObjectURL(file);
+            img.style.display = 'block';
+        }
+    }
+</script>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+}
